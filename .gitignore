@@ -1,0 +1,30 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Secrets & env
+.env
+.env.*
+!.env.example
+
+# Heavy media exports & caches (keep prompts/scripts in git, ignore raw renders)
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.psd
+*.blend1
+pipeline/productions/**/assets/
+pipeline/productions/**/exports/
+
+# Node / Python tooling (when added under tools/)
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
