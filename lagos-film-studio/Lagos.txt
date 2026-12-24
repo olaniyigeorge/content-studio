@@ -1,0 +1,6 @@
+[5s Lagoon] The sun rises over the Atlantic as the camera skims the water.
+[5s Skyline] Fly toward the towers of Victoria Island.
+[5s Bridge] Follow the morning traffic across the bridge.
+[5s Rooftop] A young man stands above the city, looking out over the lagoon.
+[5s Portrait] Push in behind him as the skyline catches the light.
+Narrator: Every morning, twenty million dreams wake up in this city.

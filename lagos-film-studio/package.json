@@ -1,0 +1,26 @@
+{
+  "name": "lagos-film-studio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test tools/*.test.mjs",
+    "dev": "node tools/server.mjs",
+    "render": "node tools/render.mjs",
+    "build": "tsc --noEmit && vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "gsap": "^3.15.0",
+    "lucide": "^1.96.0",
+    "playwright-core": "^1.66.1",
+    "three": "^0.180.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.3.8"
+  }
+}
