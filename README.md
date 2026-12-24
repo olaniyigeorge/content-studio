@@ -1,114 +1,143 @@
 # Content Studio
 
-A production workspace for YouTube storytelling, short-form clips, and AI-assisted business videos. Every piece runs through a structured, agent-assisted pipeline — from verified research and narrative beat sheets to code-rendered motion graphics, procedural 3D film scenes, or hybrid AI/recorded edits — keeping all briefs, scripts, assets, and exports inside one production folder until shipped.
+An **agent-native video and storytelling studio** built for YouTube long-form, short-form clips, and business/product spots. Clone the repo, open it in your coding agent (**Codex**, **Antigravity (`agy`)**, or **Claude Code**), and run an end-to-end production pipeline through plain conversation — from verified research and narrative beat sheets to spoken scripts, shot lists, and code-rendered 2D motion graphics or 3D short films.
 
-Code-driven rendering is a first-class workflow here: the repo includes a deterministic 60 fps Node Canvas + procedural audio motion-graphics engine (`tools/coopwise-spot/`) and a local Three.js 3D short-film editor (`lagos-film-studio/`) alongside standard FFmpeg and AI-generation workflows.
+Everything lives in plain Markdown and deterministic code inside git: no proprietary cloud lock-in, no scattered docs, and no paid video tools required to start.
 
-- Agent instructions, guardrails, and conventions: [`AGENTS.md`](AGENTS.md)
-- Voice, content tracks, and visual baseline: [`brand/voice-and-style.md`](brand/voice-and-style.md)
-- Idea backlog and format inspiration: [`pipeline/ideas/backlog.md`](pipeline/ideas/backlog.md) · [`pipeline/ideas/story-types.md`](pipeline/ideas/story-types.md)
-- Programmatic video engines and automation: [`tools/README.md`](tools/README.md)
-- Shipped video record: [`pipeline/published/log.md`](pipeline/published/log.md)
+- Studio rules & conventions: [`AGENTS.md`](AGENTS.md) · [`CLAUDE.md`](CLAUDE.md)
+- Voice, audience & visual baseline: [`brand/voice-and-style.md`](brand/voice-and-style.md)
+- Idea backlog & reference formats: [`pipeline/ideas/backlog.md`](pipeline/ideas/backlog.md) · [`pipeline/ideas/story-types.md`](pipeline/ideas/story-types.md)
+- Programmatic video engines: [`tools/README.md`](tools/README.md)
+- Shipped video log: [`pipeline/published/log.md`](pipeline/published/log.md)
+
+---
+
+## Connect to Your Agent & Start Talking
+
+No MCP server, browser extension, or custom plugin is required. The workspace uses standard instruction files (`AGENTS.md`, `CLAUDE.md`) and auto-discovered agent skills (`.agents/skills/*/SKILL.md`), so your agent learns the entire studio workflow as soon as you open it in this folder.
+
+### 1. Clone the studio
+
+```bash
+git clone https://github.com/olaniyigeorge/content-studio.git
+cd content-studio
+```
+
+### 2. Launch your agent inside the directory
+
+| Agent | How to start | Auto-loaded files |
+|---|---|---|
+| **Codex CLI** | Run `codex` inside `content-studio/` | `AGENTS.md` + `.agents/skills/*/SKILL.md` |
+| **Antigravity (`agy`)** | Run `agy` (or open workspace) inside `content-studio/` | `AGENTS.md` + `.agents/skills/*/SKILL.md` |
+| **Claude Code** | Run `claude` inside `content-studio/` | `CLAUDE.md` (imports `@AGENTS.md`) + `.agents/skills/*/SKILL.md` |
+
+### 3. Personalize it to your channel or brand (first prompt)
+
+Once your agent is open, just tell it who you are:
+
+> *"Update `brand/voice-and-style.md` for my channel/brand: I'm [name/role], my audience is [who], my tone is [style], and my content tracks are [YouTube / Shorts / client promos]. Clear the sample rows in `pipeline/ideas/backlog.md` and add my first 3 ideas: [...]."*
+
+---
+
+## How to Talk to the Studio (Example Prompts)
+
+You do not need to memorize file paths or templates. Speak naturally — the agent routes your request to the right skill and folder automatically.
+
+| What you want to do | Example prompt to say to your agent |
+|---|---|
+| **Research a topic & lock an angle** | *"Research a YouTube video about [topic]. Give me 3 story angles, verified proof points, and title/thumbnail concepts, then save `brief.md`."* |
+| **Capture inspiration from X / Twitter** | *"Check `https://x.com/<user>/status/<id>` via FxTwitter, watch the attached video, break down why it works, and save it to `pipeline/ideas/story-types.md`."* |
+| **Shape the narrative before writing** | *"Run `storytelling` on `brief.md` — build a beat sheet with real tension and *but/therefore* turns before we draft the script."* |
+| **Draft a spoken, visual-first script** | *"Turn `story-beats.md` into a 6-minute YouTube script (or 45s Short) with explicit `[VISUAL: ...]` cues and zero filler intros."* |
+| **Build a 60 fps motion-graphics spot** | *"Clone `tools/coopwise-spot/` into our active production folder for [Brand]. Adapt the palette, SVG mark, copy, and 3×3 duotone photo prompt, run `npm run proof` so I can inspect the keyframes, then render the 1080p MP4."* |
+| **Direct a 3D short film in code** | *"Write a 5-shot script in `lagos-film-studio/` for [mood/story] and render a 1080p MP4 with voice-over."* |
+| **Plan an AI / hybrid shoot** | *"Convert `script.md` into a shot list with a locked visual style bible and per-shot prompts in `shot-list.md`."* |
+| **Repurpose after publishing** | *"I published the video at `[URL]`. Log it in `pipeline/published/log.md` and generate 3 Short cutdowns, an X post, and a LinkedIn post."* |
+
+---
 
 ## Production Pipeline
 
-Every video moves left-to-right through five stages backed by auto-discovered skills in `.agents/skills/`. One active production moves into `pipeline/productions/YYYY-MM-DD-slug/` at a time until it ships.
+Every piece moves left-to-right through five skills inside `.agents/skills/`. One active production lives in `pipeline/productions/YYYY-MM-DD-slug/` until it ships.
 
-| Stage | Skill | Output |
+| Stage | Skill | What it produces |
 |---|---|---|
-| 1. Research | [`story-research`](.agents/skills/story-research/SKILL.md) | Verified angle, facts, title/thumbnail concepts (`brief.md`) |
-| 2. Story structure | [`storytelling`](.agents/skills/storytelling/SKILL.md) | Macro tension, *but/therefore* arc, visual payoffs (`story-beats.md`) |
-| 3. Script | [`script-writing`](.agents/skills/script-writing/SKILL.md) | Spoken, visual-first script with `[VISUAL: ...]` cues (`script.md`) |
-| 4. Production | [`video-generation`](.agents/skills/video-generation/SKILL.md) | Visual lock, shot list (`shot-list.md`), code/AI renders, QA, final MP4 in `exports/` |
-| 5. Publish & repurpose | [`content-repurposing`](.agents/skills/content-repurposing/SKILL.md) | Cutdown Shorts/Reels, X/LinkedIn posts (`repurpose.md`), entry in `pipeline/published/log.md` |
+| **1. Research** | [`story-research`](.agents/skills/story-research/SKILL.md) | `brief.md` — target viewer, 3 angles, verified facts/sources, title & thumbnail options |
+| **2. Story Structure** | [`storytelling`](.agents/skills/storytelling/SKILL.md) | `story-beats.md` — macro question, emotional arc, causal *but/therefore* beats |
+| **3. Script** | [`script-writing`](.agents/skills/script-writing/SKILL.md) | `script.md` — spoken-cadence script paired with `[VISUAL: ...]` cues |
+| **4. Production** | [`video-generation`](.agents/skills/video-generation/SKILL.md) | `shot-list.md`, code-rendered or AI/captured assets, QA checks, final MP4 in `exports/` |
+| **5. Repurpose & Log** | [`content-repurposing`](.agents/skills/content-repurposing/SKILL.md) | `repurpose.md` (Shorts, X, LinkedIn, blog draft) + shipped entry in `pipeline/published/log.md` |
 
-## Engines & Tooling
+---
 
-| Engine / Tool | Location | Best for | Output |
-|---|---|---|---|
-| **Beat-locked 2D motion graphics** (`@napi-rs/canvas`, `@fontsource/*`, procedural PCM synth, FFmpeg) | [`tools/coopwise-spot/`](tools/coopwise-spot/README.md) | 10–30s product/brand spots (Coopwise, Propzxthra, Etta), kinetic typography, explainer diagrams, YouTube bumpers | `1920×1080`, `60 fps`, `bt709` H.264 MP4 + synced stereo score + 18-frame proof sheet |
-| **Daybreak 3D film studio** (Three.js WebGL 2, GLSL shaders, GSAP, Playwright Chrome, FFmpeg) | [`lagos-film-studio/`](lagos-film-studio/README.md) | Script-driven stylized 3D Lagos scenes, establishing shots, atmospheric short films with voice-over | `720p` / `1080p`, `24 fps` H.264 MP4 + interactive browser timeline editor |
-| **Hybrid AI / recorded production** (Google Flow, Remotion, FFmpeg, screen capture) | [`video-generation`](.agents/skills/video-generation/SKILL.md) | Illustrated narrative micro-fiction, builder breakdowns, live demos, and mixed-media edits | Shot-list-driven exports in `pipeline/productions/YYYY-MM-DD-slug/exports/` |
-| **X / Twitter research** (`api.fxtwitter.com`) | [`AGENTS.md`](AGENTS.md) | Reading reference tweets, engagement stats, and downloading attached videos/images without scraping `x.com` | Structured JSON + media inspected before logging |
+## Built-In Code-Driven Video Engines
 
-## Status
+In addition to guiding standard filming and AI video tools, the repo ships with two working programmatic renderers so you can generate broadcast-quality visuals deterministically with zero per-clip API costs.
 
-| Area | State |
-|---|---|
-| Studio pipeline & agent skills (`story-research` → `content-repurposing`) | ready (`templates/` and `brand/voice-and-style.md` in place) |
-| Reference story-type library ([`story-types.md`](pipeline/ideas/story-types.md)) | active (2 documented formats: graphic-novel twist micro-fiction; beat-locked motion-graphics spot) |
-| 2D motion-graphics engine ([`tools/coopwise-spot/`](tools/coopwise-spot/README.md)) | working, self-contained (`CoopWise.mp4` rendered; ready to clone for new spots) |
-| 3D film studio ([`lagos-film-studio/`](lagos-film-studio/README.md)) | working (`renders/lagos.mp4` rendered and verified at 1080p; 5 Lagos camera setups) |
-| Published videos ([`pipeline/published/log.md`](pipeline/published/log.md)) | 0 shipped yet; 5 active candidates in [`pipeline/ideas/backlog.md`](pipeline/ideas/backlog.md) |
+| Engine | Path | Stack | Output | Best for |
+|---|---|---|---|---|
+| **CoopWise Spot** (2D motion graphics) | [`tools/coopwise-spot/`](tools/coopwise-spot/README.md) | Node.js, `@napi-rs/canvas`, `@fontsource/*`, procedural stereo PCM synth, FFmpeg | `1920×1080`, `60 fps`, `bt709` H.264 MP4 + synced 150 BPM score + 18-frame proof sheet | 10–30s product/brand spots, kinetic typography, explainer diagrams, YouTube bumpers |
+| **Daybreak** (3D film studio) | [`lagos-film-studio/`](lagos-film-studio/README.md) | Three.js WebGL 2, GLSL shaders, GSAP, Playwright Chrome, FFmpeg | `720p` / `1080p`, `24 fps` H.264 MP4 + browser timeline editor | Stylized 3D establishing sequences, atmospheric visual stories, code-generated short films |
 
-## Quick Start
+### Local prerequisites (for code-rendered video)
 
-Requires Node.js (24+ for Daybreak), npm, FFmpeg with `libx264`, and Chrome with WebGL 2 (for 3D exports).
+- **Node.js** (v20+ for motion graphics; v24+ for Daybreak 3D) and `npm`
+- **FFmpeg** with `libx264` on your `PATH`
+- **Google Chrome** with WebGL 2 (for Daybreak 3D rendering)
 
-### 1. Start a new video production
-
-Pick one candidate from [`pipeline/ideas/backlog.md`](pipeline/ideas/backlog.md), create `pipeline/productions/YYYY-MM-DD-slug/`, and run the skills in order:
-
-```text
-story-research -> storytelling -> script-writing -> video-generation -> content-repurposing
-```
-
-### 2. Run the 2D motion-graphics engine (CoopWise reference spot)
+### Running the engines directly
 
 ```bash
+# 2D beat-locked motion graphics (proof keyframes first, then encode 60 fps MP4)
 cd tools/coopwise-spot
 npm install
-npm run proof    # renders an 18-frame contact sheet (frames.png) for fast visual QA
-npm run render   # pipes 60 fps RGBA + procedural 150 BPM stereo audio to FFmpeg -> CoopWise.mp4
-npm run cover    # extracts hero thumbnail -> CoopWise-cover.jpg
-```
+npm run proof
+npm run render
+npm run cover
 
-### 3. Run the 3D short-film studio (Daybreak)
-
-```bash
+# 3D short-film editor & CLI renderer (Daybreak)
 cd lagos-film-studio
-npm run dev                                        # local editor at http://127.0.0.1:5197/
-npm run render -- Lagos.txt renders/new-cut.mp4 --hd   # CLI 1080p render
+npm run dev                                          # opens editor at http://127.0.0.1:5197/
+npm run render -- Lagos.txt renders/new-cut.mp4 --hd # headless 1080p render
 ```
 
-On macOS, you can also double-click `lagos-film-studio/Start Daybreak.command`.
+On macOS, double-click `lagos-film-studio/Start Daybreak.command` to launch Daybreak directly.
 
-### 4. Inspect an X / Twitter reference
+---
 
-```bash
-curl -sS https://api.fxtwitter.com/<username>/status/<tweet_id>
-```
-
-## Directory Structure
+## Repository Structure
 
 ```text
 content-studio/
-├── AGENTS.md                 # Studio rules, skill routing, and FxTwitter convention
-├── README.md                 # Overview, engines, status, and quick start
+├── AGENTS.md                 # Core rules, skill routing, and FxTwitter research convention
+├── CLAUDE.md                 # Claude Code entry point (imports AGENTS.md & skill paths)
+├── README.md                 # Setup, agent prompts, pipeline, and engine reference
 ├── .agents/skills/           # Auto-discovered agent skills
-│   ├── story-research/       # Topic validation, facts, angles, titles/thumbnails
-│   ├── storytelling/         # Narrative arcs, stakes, but/therefore beat sheets
-│   ├── script-writing/       # Spoken scripts for YouTube, Shorts, and business spots
-│   ├── video-generation/     # Engine selection, shot lists, prompts, QA checklist
-│   └── content-repurposing/  # Cutdowns, X/LinkedIn posts, case-study outlines
+│   ├── story-research/       # Topic validation, evidence gathering, titles/thumbnails
+│   ├── storytelling/         # Narrative arcs, stakes, and but/therefore beat sheets
+│   ├── script-writing/       # Spoken scripts for YouTube, Shorts, and business videos
+│   ├── video-generation/     # Engine choice, visual locks, shot lists, prompts, QA
+│   └── content-repurposing/  # Cutdowns, X/LinkedIn posts, and portfolio outlines
 ├── brand/
-│   └── voice-and-style.md    # Creator positioning, tracks, tone, visual baseline
+│   └── voice-and-style.md    # Creator positioning, content tracks, tone, visual baseline
 ├── pipeline/
-│   ├── ideas/                # backlog.md and story-types.md (format library)
+│   ├── ideas/                # backlog.md + story-types.md (reference format catalog)
 │   ├── scripts/              # Standalone draft scripts
-│   ├── productions/          # Active per-video folders (YYYY-MM-DD-slug/)
+│   ├── productions/          # Per-video folders (YYYY-MM-DD-slug/)
 │   └── published/            # log.md — closed-loop record of shipped videos
 ├── templates/                # idea-brief.md, script-template.md, shot-list-template.md
 ├── tools/
-│   ├── README.md             # Programmatic engine docs and planned utilities
+│   ├── README.md             # Engine documentation and reuse instructions
 │   └── coopwise-spot/        # Self-contained 60 fps Canvas + procedural audio motion spot
-└── lagos-film-studio/        # Daybreak — local Three.js 3D Lagos waterfront film editor
+└── lagos-film-studio/        # Daybreak — local Three.js 3D film editor and renderer
 ```
 
-## Operating Rules Worth Knowing
+---
 
-- **Closed loops over endless drafts:** finish one production folder from `brief.md` to exported/published video before spinning up three new drafts.
-- **Evidence before hype:** verify every claim, metric, and product capability during `story-research`; mark unverified items `[VERIFY BEFORE FILMING]`.
-- **Proof before full render:** validate beat sheets before scripting, and render a contact sheet (`npm run proof`) before running full high-bitrate video encodes.
-- **Reuse in-repo engines first:** default to `tools/coopwise-spot/`, `lagos-film-studio/`, FFmpeg, Remotion, and available/open tools before paying for new subscriptions.
-- **Consistent visual locks:** for AI-assisted photography in motion spots, generate a single seamless `3×3` duotone contact sheet (`1536×1024`) locked to brand colors instead of loose mismatched stills.
+## Operating Principles
+
+- **Ship closed loops, not endless drafts:** move one production folder (`pipeline/productions/YYYY-MM-DD-slug/`) from idea to exported/published video before starting three new ideas.
+- **Evidence before hype:** verify claims, stats, and product capabilities during `story-research`; tag anything unconfirmed `[VERIFY BEFORE FILMING]`.
+- **Proof before full render:** stress-test the beat sheet before scripting, and inspect a contact sheet (`npm run proof`) before encoding final high-bitrate video.
+- **Reuse in-repo engines first:** default to `tools/coopwise-spot/`, `lagos-film-studio/`, FFmpeg, Remotion, and open/available tools before paying for subscriptions.
+- **Structured X / Twitter research:** agents fetch reference tweets via `https://api.fxtwitter.com/<user>/status/<id>` and inspect attached media directly rather than scraping `x.com`.
