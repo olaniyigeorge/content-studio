@@ -26,6 +26,8 @@ Turn a raw topic, product, or curiosity into a sharply framed, evidence-backed v
 
 3. **Gather real proof & sources**
    - List verifiable facts, live demos, metrics, screenshots, or primary sources needed.
+   - **Reading X / Twitter links:** Fetch tweets via `https://api.fxtwitter.com/<username>/status/<tweet_id>` (e.g., `curl -sS https://api.fxtwitter.com/<username>/status/<tweet_id>`), and inspect any attached `tweet.media` videos/images when relevant.
+   - Check `pipeline/ideas/story-types.md` when choosing or adapting a proven narrative format.
    - Flag any unverified claim explicitly as `[VERIFY BEFORE FILMING]`.
 
 4. **Draft title & thumbnail concepts (before scripting)**
