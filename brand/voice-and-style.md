@@ -25,4 +25,4 @@ Living reference for every script, video, and repurposed post produced in this w
 
 - **Editing pace:** Tight cuts, no dead air, visual change every 3–6 seconds on hooks and short-form.
 - **On-screen text:** Clean, high-contrast, minimal clutter (3–5 words max per callout).
-- **Tooling baseline:** Start with available tools (Google Flow, screen capture, FFmpeg, Remotion, free/open models) before paying for extra subscriptions.
+- **Tooling baseline:** Start with available tools and our in-repo code-driven engines (`tools/coopwise-spot/` 60 fps motion graphics + procedural audio, `lagos-film-studio/` 3D renderer, Google Flow, screen capture, FFmpeg, Remotion, free/open models) before paying for extra subscriptions.
