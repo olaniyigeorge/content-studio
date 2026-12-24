@@ -6,25 +6,35 @@ This repository is a production workspace for video creation, YouTube content, s
 
 1. **Ship closed loops, not endless drafts.** Always bias toward taking one active production from idea → script → rendered/published video before starting three new ideas.
 2. **Evidence before hype.** Verify facts, metrics, and claims during `story-research`. Never fabricate statistics, quotes, or product capabilities in scripts.
-3. **One folder per production.** Once an idea moves into production, create `pipeline/productions/YYYY-MM-DD-slug/` and keep its `brief.md`, `script.md`, `shot-list.md`, `assets/`, and `exports/` together.
+3. **One folder per production.** Once an idea moves into production, create `pipeline/productions/YYYY-MM-DD-slug/` and keep its `brief.md`, `story-beats.md`, `script.md`, `shot-list.md`, `assets/`, and `exports/` together.
 4. **Match format to goal.** Distinguish clearly between:
    - **YouTube long-form** (storytelling, builds, AI/tech explainers, case studies)
    - **Short-form** (YouTube Shorts, Reels, X video clips — 30–60s)
    - **Business / client promo videos** (own products like Coopwise, or client work like Propzxthra / Etta)
-5. **Reuse before paying for new tools.** Prefer existing tools and free/available workflows first (e.g., Google Flow, FFmpeg, Remotion, open models) before recommending paid subscriptions.
+5. **Reuse before paying for new tools.** Prefer existing tools and in-repo code-driven workflows first — including `tools/coopwise-spot/` (60 fps `@napi-rs/canvas` + procedural audio motion graphics), `lagos-film-studio/` (Three.js 3D film renderer), FFmpeg, Google Flow, Remotion, and open models — before recommending paid subscriptions.
 
 ## Skills
 
 Use the matching skill in `.agents/skills/` for each stage:
 
 - **Story research & ideation:** `.agents/skills/story-research/SKILL.md`
+- **Storytelling & narrative structure:** `.agents/skills/storytelling/SKILL.md`
 - **Script writing:** `.agents/skills/script-writing/SKILL.md`
 - **Video generation & production:** `.agents/skills/video-generation/SKILL.md`
 - **Repurposing & distribution:** `.agents/skills/content-repurposing/SKILL.md`
+
+## Research & Tooling Conventions
+
+- **Reading tweets / X posts:** Always use the FxTwitter API (`https://api.fxtwitter.com/<username>/status/<tweet_id>`) to read X/Twitter links instead of scraping `x.com` directly. Example:
+  ```bash
+  curl -sS https://api.fxtwitter.com/<username>/status/<tweet_id>
+  ```
+  Inspect the returned JSON for full text (`tweet.text` / `tweet.raw_text`), engagement stats, quote/reply context, and attached media (`tweet.media.all` / `tweet.media.videos`). When a tweet centers on an attached video or image, download and inspect the media before taking notes.
 
 ## Canonical Files
 
 - `brand/voice-and-style.md` — tone, audience, visual direction, and guardrails.
 - `pipeline/ideas/backlog.md` — active idea backlog.
+- `pipeline/ideas/story-types.md` — catalog of reference story formats, narrative structures, and visual styles for inspiration.
 - `pipeline/published/log.md` — record of every shipped video and performance notes.
 - `templates/` — standard Markdown templates for briefs, scripts, and shot lists.
