@@ -78,3 +78,33 @@ A rapid, music-locked visual manifesto that explains what a brand/product does i
 - **Client & Product Launch Spots:** Clone `tools/coopwise-spot/` for Coopwise campaigns, Propzxthra (beading brand — warm gold/espresso/cream duotone contact sheet + bead-weave bloom), Etta, or any SaaS/brand client.
 - **YouTube Channel Branding & Chapter Bumpers:** Reuse the 60 fps canvas + procedural sting pattern for 3–5s kinetic intros, section dividers, and animated data/architecture explainers inside long-form videos.
 - **Zero-Cost Original Sound Design:** Adapt `score.cjs` (mallet, keys, bass, ticks, algorithmic stereo room reverb) to synthesize custom royalty-free stings matched to any production's exact frame count and BPM.
+
+---
+
+## 03. Cinematic Product Launch Film ("From Banknote to Human Eyes")
+
+- **Local reference** — [CoopWise Launch](../productions/2026-12-25-coopwise-launch/README.md) · 14.4 seconds · 1920×1080 · 60 fps
+- **Best fit** — A business or product launch where the viewer needs to feel what an abstract promise like trust or shared ownership means to real people.
+
+### Core Story & Pacing
+
+The opening turns money into a person in three cuts. The eyes stay in the same part of the frame as the surface changes from engraved paper to newsprint to sunlit skin. That visual rhyme carries the viewer through the film, much as the fixed logo does in [format 02](#02-beat-locked-kinetic-motion-graphics-spot-center-anchor-rhythm-montage).
+
+1. **0.0–2.7s · Open on a visual rhyme.** Match the eyes, then follow a burst of golden light up to the moon. Symbols flicker into the CoopWise wordmark.
+2. **2.7–6.0s · Connect tradition to software.** Scan woven textures with fluorescent brackets and coloured blocks. Pull back into a curved photo wall, cut through carved figures and hands over plans, then snap scattered serif letters into *“unbanked?”* over a smile.
+3. **6.0–9.0s · Meet the builders.** Cut between warm, eye-level portraits. Small name captions, a product badge and a rising counter give each shot one job. The wordmark appears on the wall behind the founders.
+4. **9.0–10.8s · Repeat the visual rhyme.** Keep a circle centred against black as a coiled basket becomes a radar display, gold rings and a spool. Project green ledger text across a face to bring the system back to the people using it.
+5. **10.8–14.4s · Make room for the payoff.** Cut from a physical ledger to a green terminal and typewriter. Hold on a drifting jellyfish for a breath. A chess move, a candlelit gathering and a smiling phone user lead into the teal end card.
+
+### Visual & Production Style
+
+- **Texture and light** — Alternate grainy monochrome close-ups with warm documentary-style portraits. Reserve neon emerald (`#18F2B2`), coral and cobalt for brief scan overlays. Return to deep teal and paper white for the brand close.
+- **Type by role** — Stack Sans Notch for the brand, Inter for supporting copy, Georgia for the editorial question and Courier New for machine readouts. Keep captions low so the eyes stay clear.
+- **Sound and rhythm** — Eight bars of original stereo synthwave at 133⅓ BPM give 27 frames per beat. Cluster short cuts around impacts, then let one quiet image outlast the surrounding shots.
+- **Rebuild** — The reference folder contains three 3×3 editorial image sheets, `render.cjs` (Node Canvas + FFmpeg) and `score.cjs`. Run `npm run proof` to check the cuts side by side before `npm run render`. The renderer uses a local copy of the CoopWise logo.
+
+### How We Can Adapt This in Content Studio
+
+For a craft brand, match a bead hole to a spool and then to a finished bracelet on a wrist. Show the maker between those cuts and close on someone wearing the piece. Choose the recurring shape before sourcing images so its position and scale line up across shots.
+
+Treat the launch film’s names, amounts and first-person captions as creative examples. Verify any figures or testimonials before using them in a campaign.
