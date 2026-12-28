@@ -13,6 +13,12 @@ This repository is a production workspace for video creation, YouTube content, s
    - **Business / client promo videos** (own products like Coopwise, or client work like Propzxthra / Etta)
 5. **Reuse before paying for new tools.** Prefer existing tools and in-repo code-driven workflows first — including `tools/coopwise-spot/` (60 fps `@napi-rs/canvas` + procedural audio motion graphics), `lagos-film-studio/` (Three.js 3D film renderer), FFmpeg, Google Flow, Remotion, and open models — before recommending paid subscriptions.
 
+## Project context before every content task
+
+1. Look up the project in [brand/projects.md](brand/projects.md). Reconfirm its absolute path every time, including follow-up work. Run `git -C "<path>" rev-parse --show-toplevel` and check the project identity in its README or manifest. State the confirmed path in the progress update.
+2. If the path has changed, search `/Users/olaniyigeorge/work/dev` and update the registry after verifying the match. Ask the user if the project is missing or ambiguous before making project-specific claims.
+3. Read current instructions, relevant docs, implementation and brand assets from the working tree, including relevant uncommitted changes. Distinguish shipped features from plans. Keep secrets and customer records out of content. Use previous scripts and renders for style only.
+
 ## Skills
 
 Use the matching skill in `.agents/skills/` for each stage:
