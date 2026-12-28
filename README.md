@@ -5,6 +5,7 @@ An **agent-native video and storytelling studio** built for YouTube long-form, s
 Everything lives in plain Markdown and deterministic code inside git: no proprietary cloud lock-in, no scattered docs, and no paid video tools required to start.
 
 - Studio rules & conventions: [`AGENTS.md`](AGENTS.md) · [`CLAUDE.md`](CLAUDE.md)
+- [Project source paths and productions](brand/projects.md)
 - Voice, audience & visual baseline: [`brand/voice-and-style.md`](brand/voice-and-style.md)
 - Idea backlog & reference formats: [`pipeline/ideas/backlog.md`](pipeline/ideas/backlog.md) · [`pipeline/ideas/story-types.md`](pipeline/ideas/story-types.md)
 - Programmatic video engines: [`tools/README.md`](tools/README.md)
