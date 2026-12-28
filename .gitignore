@@ -28,3 +28,10 @@ __pycache__/
 *.pyc
 dist/
 build/
+
+# Source sheets required by the launch renderer and previously tracked finished ads
+!pipeline/productions/2026-12-25-coopwise-launch/assets/
+pipeline/productions/2026-12-25-coopwise-launch/assets/*
+!pipeline/productions/2026-12-25-coopwise-launch/assets/sheet-*.jpg
+!pipeline/productions/2026-12-23-propzxthra-ads/Propzxthra-wide.mp4
+!pipeline/productions/2026-12-23-propzxthra-ads/Propzxthra-vertical.mp4
