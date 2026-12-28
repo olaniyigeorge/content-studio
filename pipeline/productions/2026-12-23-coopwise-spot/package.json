@@ -1,0 +1,14 @@
+{
+  "name": "coopwise-spot",
+  "private": true,
+  "scripts": {
+    "render": "node render.cjs",
+    "proof": "node render.cjs proof frames.png",
+    "cover": "ffmpeg -loglevel error -y -ss 2.6 -i CoopWise.mp4 -frames:v 1 -q:v 1 CoopWise-cover.jpg"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.2",
+    "@fontsource/stack-sans-notch": "5.3.1",
+    "@napi-rs/canvas": "1.2.1"
+  }
+}
