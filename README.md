@@ -8,6 +8,7 @@ Everything lives in plain Markdown and deterministic code inside git: no proprie
 - [Project source paths and productions](brand/projects.md)
 - Voice, audience & visual baseline: [`brand/voice-and-style.md`](brand/voice-and-style.md)
 - Idea backlog & reference formats: [`pipeline/ideas/backlog.md`](pipeline/ideas/backlog.md) · [`pipeline/ideas/story-types.md`](pipeline/ideas/story-types.md)
+- Creative inspiration sites: [`pipeline/ideas/inspiration-sources.md`](pipeline/ideas/inspiration-sources.md) — motion graphics, video, typography, and moodboards
 - Programmatic video engines: [`tools/README.md`](tools/README.md)
 - Shipped video log: [`pipeline/published/log.md`](pipeline/published/log.md)
 
