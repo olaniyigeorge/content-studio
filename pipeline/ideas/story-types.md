@@ -2,6 +2,8 @@
 
 Living reference library of high-performing video story formats, narrative structures, and visual styles to draw inspiration from when developing new productions.
 
+For places to discover new references, see [Creative Inspiration Sources](inspiration-sources.md).
+
 ---
 
 ## 01. Graphic-Novel Twist Micro-Fiction ("The Underdog Detail Reversal")
