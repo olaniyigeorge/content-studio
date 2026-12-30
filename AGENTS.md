@@ -42,5 +42,6 @@ Use the matching skill in `.agents/skills/` for each stage:
 - `brand/voice-and-style.md` — tone, audience, visual direction, and guardrails.
 - `pipeline/ideas/backlog.md` — active idea backlog.
 - `pipeline/ideas/story-types.md` — catalog of reference story formats, narrative structures, and visual styles for inspiration.
+- `pipeline/ideas/inspiration-sources.md` — places to browse for motion graphics, video, and visual inspiration; consult when gathering creative references.
 - `pipeline/published/log.md` — record of every shipped video and performance notes.
 - `templates/` — standard Markdown templates for briefs, scripts, and shot lists.
